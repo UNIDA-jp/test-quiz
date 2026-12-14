@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小テスト</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <button id="homeBtn" class="link" hidden>← 一覧</button>
+  <h1 id="pageTitle">小テスト</h1>
+</header>
+
+<main id="app">
+  <!-- 一覧画面 -->
+  <section id="home">
+    <div id="quizList" class="list"><p class="muted">読み込み中…</p></div>
+
+    <details class="card paste">
+      <summary>＋ Museの出力を貼り付けてすぐ解く</summary>
+      <p class="muted small">Museが出したJSON（```json … ``` ごとでOK）を貼り付けてください。このブラウザだけに保存されます。</p>
+      <textarea id="pasteBox" rows="8" placeholder='{"title": "...", "questions": [ ... ]}'></textarea>
+      <div class="row">
+        <button id="pasteBtn" class="primary">追加する</button>
+        <span id="pasteMsg" class="small"></span>
+      </div>
+    </details>
+  </section>
+
+  <!-- モード選択 -->
+  <section id="menu" hidden>
+    <p id="menuInfo" class="muted"></p>
+    <div class="grid">
+      <button class="big" data-mode="quiz">📝 テスト<span>ランダム順で解く</span></button>
+      <button class="big" data-mode="card">🃏 カード<span>めくって覚える</span></button>
+      <button class="big" data-mode="miss" id="missBtn">🔁 間違えた問題<span></span></button>
+    </div>
+    <button id="deleteBtn" class="link danger" hidden>このテストを削除（貼り付けたもの）</button>
+  </section>
+
+  <!-- 出題画面 -->
+  <section id="play" hidden>
+    <div class="progress"><div id="progressBar"></div></div>
+    <p id="counter" class="muted small"></p>
+    <div class="card">
+      <p id="question" class="question"></p>
+      <div id="choices" class="choices"></div>
+      <div id="reveal" hidden>
+        <p class="answer"><span class="muted small">答え</span><br><span id="answerText"></span></p>
+      </div>
+      <p id="explain" class="explain" hidden></p>
+    </div>
+    <div class="row" id="actions"></div>
+  </section>
+
+  <!-- 結果画面 -->
+  <section id="result" hidden>
+    <div class="card center">
+      <p class="muted">結果</p>
+      <p id="score" class="score"></p>
+    </div>
+    <div id="wrongList"></div>
+    <div class="row">
+      <button id="retryBtn" class="primary">もう一回</button>
+      <button id="retryMissBtn">間違えた問題だけ</button>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
